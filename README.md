@@ -52,6 +52,14 @@ The node uses the `/v2` API.
 
 [`examples/predict-and-route.json`](examples/predict-and-route.json) asks Becda for a code and then routes the record: when Becda marks the answer as safe (`auto_approved`) the flow processes it, otherwise it asks a person. In n8n choose **Import from file**, select the JSON, then pick your Becda API credential on the Becda node.
 
+Three ready-made examples for different jobs. Each has two parts: a new record arrives and Becda suggests a code (processed automatically when Becda is sure, otherwise sent to a person with the suggestion and reason), and a second webhook that teaches Becda the code a person confirmed or corrected.
+
+- [`examples/invoice-account-suggestion.json`](examples/invoice-account-suggestion.json): vendor bill line → expense account.
+- [`examples/catalog-category-mapping.json`](examples/catalog-category-mapping.json): technical product (brand, model, year, OEM number, side) → store or marketplace category.
+- [`examples/warranty-claim-routing.json`](examples/warranty-claim-routing.json): warranty or return claim → support team.
+
+With only a few approvals Becda already suggests the right code but still asks a person; it starts processing records automatically as consistent approvals accumulate.
+
 ## Notes
 
 - Errors from the API are shown with the server message and error code. A read-only key used for Learn, Learn Batch or Rollback gives a clear message (`read_only_key`, HTTP 403).
