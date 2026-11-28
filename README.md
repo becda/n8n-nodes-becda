@@ -2,7 +2,7 @@
 
 [n8n](https://n8n.io) community node for the [Becda](https://becda.com) decision API. Becda suggests a code (for example an accounting code for an invoice line) for a record, learns from the codes that people approve, and tells you when a suggestion is safe to process without a person.
 
-[Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Example workflow](#example-workflow) · [Notes](#notes) · [Türkçe](#türkçe)
+[Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) · [Example workflow](#example-workflow) · [Notes](#notes)
 
 ## Installation
 
@@ -57,16 +57,6 @@ The node uses the `/v2` API.
 - Errors from the API are shown with the server message and error code. A read-only key used for Learn, Learn Batch or Rollback gives a clear message (`read_only_key`, HTTP 403).
 - Do not put personal data in `Text` or `Fields`. Tax IDs and similar values can be sent as a salted hash.
 - The node has no runtime dependencies.
-
-## Türkçe
-
-Becda karar API'si için n8n topluluk düğümü. Bir kayıt (örneğin fatura satırı) için kod önerir; insanın onayladığı kodlardan öğrenir.
-
-- Kimlik bilgisi: API anahtarı, kiracı kimliği ve taban adres (varsayılan `https://api.becda.com`). Kiracı yalnız kimlik bilgisinden gelir.
-- İşlemler: Predict (tahmin), Predict Batch, Learn (öğret), Learn Batch, Rollback (geri al), Get Status (durum), Feedback (geri bildirim).
-- Geri alma sunucuda arka plan işi olarak çalışır; düğüm varsayılan olarak bitmesini bekler (süre sınırı ayarlanabilir).
-- Salt okunur anahtar yalnız tahmin, durum ve geri bildirim yapabilir; öğretme ve geri alma için okuma-yazma anahtarı gerekir.
-- `Metin` ve `Alanlar` içine kişisel veri koymayın.
 
 ## License
 

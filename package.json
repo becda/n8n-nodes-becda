@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-becda",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n community node for the Becda decision API: predict and learn accounting codes, roll back, check status and send feedback.",
   "license": "MIT",
   "keywords": [
