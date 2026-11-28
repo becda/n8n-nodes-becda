@@ -1,39 +1,43 @@
-# TEMPLATE, NOT ACTIVE. It sits under magaza/ on purpose.
-# To use it: copy this file to <repo root>/.github/workflows/publish.yml in the PUBLIC GitHub repo
-# (the repo whose root is this package), add the repository secret NPM_TOKEN, then push a tag like v0.1.0.
-# The tag must match the version in package.json.
-name: Publish to npm
+# Publishes n8n-nodes-becda to npm with provenance when a version tag (e.g. 0.1.1) is pushed.
+#
+# Authentication: npm Trusted Publishing (OIDC). No npm token is stored in this repository.
+# npm is configured to accept only *staged* publishes from this workflow: each new version
+# appears under npmjs.com → Staged Packages and goes live only after a maintainer approves it.
+name: Publish
 
 on:
   push:
     tags:
-      - "v*"
-
-permissions:
-  contents: read
-  id-token: write   # needed for npm provenance
+      - '*.*.*'
 
 jobs:
   publish:
+    name: Stage release on npm
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # OIDC token for trusted publishing and the provenance statement
+      contents: read
+
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
+          node-version: 'lts/*'
+          registry-url: 'https://registry.npmjs.org'
 
-      - name: Check tag matches package version
+      - name: Use the latest npm (trusted publishing and staged publish)
+        run: npm install -g npm@latest
+
+      - name: Check that the tag matches package.json
         run: |
           V="$(node -p "require('./package.json').version")"
-          [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME does not match package.json version $V"; exit 1; }
+          [ "$V" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != package.json version $V"; exit 1; }
 
       - run: npm ci
       - run: npm run lint
       - run: npm test
 
-      - name: Publish
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Stage publish with provenance
+        # --ignore-scripts: the n8n CLI's prepublish guard only blocks local publishing; lint, build and tests ran above.
+        run: npm stage publish --provenance --access public --ignore-scripts
