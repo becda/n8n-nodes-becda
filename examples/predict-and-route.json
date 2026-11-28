@@ -1,0 +1,93 @@
+{
+  "name": "Becda: suggest a code and route by confidence",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "operation": "predict",
+        "fields": "{\"supplier\": \"S1\", \"unit\": \"pcs\", \"vat\": 20}",
+        "text": "office rent",
+        "itemId": "invoice-1001:1"
+      },
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "name": "Becda Predict",
+      "type": "n8n-nodes-becda.becda",
+      "typeVersion": 1,
+      "position": [240, 0],
+      "credentials": { "becdaApi": { "id": "", "name": "Becda API" } }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose", "version": 2 },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.auto_approved }}",
+              "rightValue": "",
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000003",
+      "name": "Safe to process?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [480, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "s1", "name": "decision", "value": "process automatically", "type": "string" },
+            { "id": "s2", "name": "code", "value": "={{ $json.code }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000004",
+      "name": "Process automatically",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [720, -80]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "s3", "name": "decision", "value": "ask a person", "type": "string" },
+            { "id": "s4", "name": "suggestedCode", "value": "={{ $json.code }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000005",
+      "name": "Ask a person",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [720, 100]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Becda Predict", "type": "main", "index": 0 }]] },
+    "Becda Predict": { "main": [[{ "node": "Safe to process?", "type": "main", "index": 0 }]] },
+    "Safe to process?": {
+      "main": [
+        [{ "node": "Process automatically", "type": "main", "index": 0 }],
+        [{ "node": "Ask a person", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" }
+}

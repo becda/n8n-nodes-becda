@@ -1,0 +1,39 @@
+# TEMPLATE, NOT ACTIVE. It sits under magaza/ on purpose.
+# To use it: copy this file to <repo root>/.github/workflows/publish.yml in the PUBLIC GitHub repo
+# (the repo whose root is this package), add the repository secret NPM_TOKEN, then push a tag like v0.1.0.
+# The tag must match the version in package.json.
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  id-token: write   # needed for npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Check tag matches package version
+        run: |
+          V="$(node -p "require('./package.json').version")"
+          [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME does not match package.json version $V"; exit 1; }
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+      - name: Publish
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

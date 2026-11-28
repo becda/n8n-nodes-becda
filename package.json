@@ -1,0 +1,63 @@
+{
+  "name": "n8n-nodes-becda",
+  "version": "0.1.0",
+  "description": "n8n community node for the Becda decision API: predict and learn accounting codes, roll back, check status and send feedback.",
+  "license": "MIT",
+  "keywords": [
+    "n8n-community-node-package",
+    "becda",
+    "accounting",
+    "classification"
+  ],
+  "homepage": "https://becda.com/belgeler",
+  "author": {
+    "name": "Becda",
+    "email": "support@becda.com",
+    "url": "https://becda.com"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "n8n-node build && node --test \"test/*.test.js\"",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/BecdaApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Becda/Becda.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "*",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.2",
+    "n8n-workflow": "*"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/becda/n8n-nodes-becda.git"
+  },
+  "bugs": {
+    "email": "support@becda.com"
+  }
+}

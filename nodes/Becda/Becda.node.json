@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-becda.becda",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Miscellaneous"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://becda.com/belgeler" }],
+		"primaryDocumentation": [{ "url": "https://becda.com/belgeler" }]
+	}
+}
